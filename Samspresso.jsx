@@ -348,7 +348,7 @@ const buildCSS = () => `
 /* ───────────────────────────── Mock database ───────────────────────────── */
 
 // Base neighbourhoods; areas added by users join these at runtime.
-const AREAS = ["All London", "Soho", "Marylebone", "Fitzrovia", "Bloomsbury", "Shoreditch", "City", "Borough", "Victoria", "South Ken", "White City"];
+const AREAS = ["All London", "Soho", "Marylebone", "Fitzrovia", "Bloomsbury", "Shoreditch", "City", "Borough", "Victoria", "South Ken", "White City", "Homerton"];
 const DRINKS = ["All Drinks", "Flat White", "Matcha", "Pour Over", "Oat Milk", "Pastries"];
 const NOTE_CHIPS = ["chocolatey", "nutty", "caramel", "fruity", "berry", "citrus", "floral", "spiced", "silky", "creamy", "great oat milk", "bright", "bold", "balanced"];
 // Words in a tasting note that say something about the coffee's taste profile.
@@ -372,6 +372,7 @@ const AREA_POS = {
   Marylebone: [262, 300],
   Victoria: [372, 690],
   "South Ken": [128, 712],
+  Homerton: [1180, 60],
 };
 
 // Map units: 1000 × 700, roughly Hyde Park (W) → Shoreditch (E), Regent's Park (N) → Borough (S).
@@ -648,6 +649,58 @@ const SEED_CAFES = [
     x: -268,
     y: 392,
   },
+  {
+    id: "koub",
+    coffee: {
+      roaster: null,
+      espresso: null,
+      roast: null,
+      notes: ["agave", "date", "rose"],
+      notesFrom: "signature lattes",
+      taste: { roast: 0.4, fruit: 0.3, choc: 0.35, milk: 0.85, aroma: 0.7 },
+      sources: [
+        { label: "European Coffee Trip", url: "https://europeancoffeetrip.com/cafe/koub-london/" },
+        { label: "Deliveroo menu", url: "https://deliveroo.co.uk/menu/london/belgravia/koub-cafe-23-elizabeth-street" },
+      ],
+    },
+    hours: [[7.5, 20], [9, 20], [9, 20]], // approx. opening hours: weekdays, Saturday, Sunday (directory listings)
+    name: "Koub",
+    hood: "Elizabeth Street · Victoria",
+    areas: ["Victoria"],
+    tube: "Victoria",
+    tubeAlt: "Sloane Square",
+    walk: 6,
+    price: "££",
+    vibes: ["Emirati Café", "Pretty Street", "Signature Lattes"],
+    blurb: "An Emirati coffee house on Elizabeth Street. Order the latte sweetened with agave: soft, rounded and quietly addictive.",
+    x: 292,
+    y: 712,
+  },
+  {
+    id: "darkarts",
+    coffee: {
+      roaster: "Dark Arts (roasts its own, Homerton)",
+      espresso: null,
+      roast: null,
+      notes: [],
+      taste: { roast: 0.55, fruit: 0.5, choc: 0.55, milk: 0.6, aroma: 0.2 },
+      sources: [
+        { label: "Time Out", url: "https://timeout.com/london/restaurants/dark-arts-coffee" },
+        { label: "European Coffee Trip", url: "https://europeancoffeetrip.com/cafe/DarkArtsCoffee-London" },
+      ],
+    },
+    hours: [[8, 15.5], [9, 14.5], null], // Mon–Fri 8am–3:30pm, Sat 9am–2:30pm (Time Out)
+    name: "Dark Arts Coffee",
+    hood: "Rosina Street · Homerton",
+    areas: ["Homerton"],
+    tube: "Homerton",
+    walk: 5,
+    price: "£",
+    vibes: ["Roastery Café", "Heavy Metal", "East London"],
+    blurb: "Dark Arts' own roastery café in Homerton, with a side of heavy metal. Loud records, serious espresso, beans roasted right on site.",
+    x: 1180,
+    y: 70,
+  },
 ];
 
 // Featured / promoted listings come from content.json (`drops`). `promo.type` is
@@ -682,6 +735,10 @@ const SEED_ITEMS = [
   { id: "bg-bergamot", cafeId: "bergamot", name: "Bergamot Latte", rating: 4.7, count: 14, styles: [], flavours: ["Aromatic", "Citrus", "Creamy"], p: [0.5, 0.6, 0.45, 0.85, 0.35, 0, 0] },
   { id: "bg-saffron", cafeId: "bergamot", name: "Saffron Latte", rating: 4.6, count: 11, styles: [], flavours: ["Saffron", "Aromatic", "Creamy"], p: [0.55, 0.7, 0.25, 0.85, 0.35, 0, 0] },
   { id: "cb-iced", cafeId: "commonbreads", name: "Iced Latte", rating: 4.8, count: 24, styles: [], flavours: ["Creamy", "Caramel", "Refreshing"], p: [0.5, 0.6, 0.25, 0.85, 0.55, 1, 0] },
+  { id: "ko-agave", cafeId: "koub", name: "Agave Latte", rating: 4.8, count: 9, styles: [], flavours: ["Lightly Sweet", "Creamy", "Smooth"], p: [0.5, 0.7, 0.2, 0.85, 0.4, 0, 0] },
+  { id: "ko-date", cafeId: "koub", name: "Date Latte", rating: 4.6, count: 7, styles: [], flavours: ["Caramel", "Creamy", "Warming"], p: [0.55, 0.8, 0.15, 0.85, 0.45, 0, 0] },
+  { id: "da-fw", cafeId: "darkarts", name: "Flat White", rating: 4.7, count: 16, styles: ["Flat White"], flavours: ["Chocolatey", "Silky", "Bold"], p: [0.75, 0.5, 0.4, 0.8, 0.65, 0, 0] },
+  { id: "da-batch", cafeId: "darkarts", name: "Batch Brew", rating: 4.6, count: 11, styles: ["Pour Over"], flavours: ["Fruity", "Clean", "Bright"], p: [0.35, 0.5, 0.75, 0, 0.3, 0, 0] },
 ];
 
 const DAY = 86400000;
@@ -2199,6 +2256,7 @@ const TUBE_STATIONS = [
   ["Baker St", 263, 215],
   ["Victoria", 362, 674],
   ["South Kensington", 130, 716],
+  ["Homerton", 1166, 92],
 ];
 
 const TUBE_LINES = [
@@ -2208,6 +2266,7 @@ const TUBE_LINES = [
   { c: C.mapLine, d: "M420 -60 L412 180 L388 350 L378 528 L362 780" },
   { c: C.mapLine, d: "M-60 600 L304 566 L378 528 L448 437 L496 415 L526 385 L560 308 L526 210 L528 74 L540 -60" },
   { c: C.mapLine, d: "M-60 690 L362 674 L448 621 L544 598 L540 500 L608 430 L688 452 L768 399 L830 422 L907 439 L1060 420" },
+  { c: C.mapLine, d: "M940 110 L1166 92 L1320 80" },
 ];
 
 const ROADS = [
@@ -2241,6 +2300,7 @@ const HOODS = [
   ["SOUTH BANK", 620, 545],
   ["WHITE CITY", -268, 340],
   ["SHEPHERD'S BUSH", -110, 600],
+  ["HOMERTON", 1180, 6],
 ];
 
 const MapBase = memo(function MapBase({ v }) {
